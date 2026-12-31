@@ -508,9 +508,143 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
   .wcard{position:relative;top:auto!important}
   .bs-ui,.kit-stage,.ui-stage,.work-ticker .track{translate:none!important}
 }
+
+/* === Referensi 2026-12-31: anti-slop + premium motion + work-first index (original) === */
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-6:24px;--sp-8:32px;--sp-12:48px;
+--spring:cubic-bezier(.22,1.36,.36,1);--ease-out:cubic-bezier(.23,1,.32,1)}
+/* scroll progress hairline */
+.scroll-progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:currentColor;opacity:.55;z-index:60;pointer-events:none}
+@supports (animation-timeline:scroll()){
+ .scroll-progress{animation:sp-grow linear both;animation-timeline:scroll(root)}
+ @keyframes sp-grow{to{transform:scaleX(1)}}
+}
+/* glass pill nav */
+nav .pill{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+/* hero headline stagger */
+.hero h1 span{display:block;animation:hero-rise .9s var(--ease-out) both}
+.hero h1 span.solid{animation-delay:.12s}
+@keyframes hero-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* work-first index strip */
+.work-index{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-6);margin-top:var(--sp-8);padding-top:var(--sp-4);border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:.85rem}
+.work-index a{display:inline-flex;gap:var(--sp-2);align-items:baseline;text-decoration:none;color:inherit;opacity:.82;transition:opacity .25s var(--ease-out),transform .25s var(--spring)}
+.work-index a b{font-variant-numeric:tabular-nums;font-weight:600;opacity:.55}
+@media (hover:hover) and (pointer:fine){.work-index a:hover{opacity:1;transform:translateY(-2px)}}
+/* numbered section heads, quieter eyebrow */
+.sec-head .eyebrow{letter-spacing:.08em}
+.sec-head .eyebrow::before{content:attr(data-idx) " — ";font-variant-numeric:tabular-nums;opacity:.55}
+/* discipline tags on work cards */
+.tags{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.tags span{font-size:.72rem;line-height:1;padding:6px 10px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:999px;opacity:.85}
+/* premium primary button: shine sweep + spring press */
+.btn{position:relative;overflow:hidden;transition:transform .35s var(--spring)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-120%);transition:transform .7s var(--ease-out);pointer-events:none}
+@media (hover:hover) and (pointer:fine){.btn:hover::after{transform:translateX(120%)}.btn:hover{transform:translateY(-2px)}}
+.btn:active{transform:scale(.97)}
+/* anti-slop states: visible focus, real touch targets */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+.chip-link,.work-index a{min-height:32px;align-items:center}
+@media (prefers-reduced-motion:reduce){.scroll-progress{display:none}.hero h1 span{animation:none}.btn::after{display:none}}
+
+/* === Video refs: kit catalog pills, 3D tilt stage, border beam (original) === */
+.kit-filters{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0 0 var(--sp-6)}
+.kit-filters button{font:inherit;font-size:.82rem;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;cursor:pointer;transition:transform .3s var(--spring),background .25s,color .25s}
+.kit-filters button[aria-pressed="true"]{background:#111110;color:#f4f4ef;border-color:#111110}
+html[data-theme="dark"] .kit-filters button[aria-pressed="true"]{background:#f4f4ef;color:#111110}
+.kit-filters button:active{transform:scale(.96)}
+.kit-tile[hidden]{display:none}
+.bs-ui{transform-style:preserve-3d;will-change:transform}
+@media (hover:hover) and (pointer:fine){
+ .v-brand:hover .bs-ui{transform:perspective(900px) rotateX(4deg) rotateY(-6deg) translateY(-4px)}
+ .bs-ui{transition:transform .6s var(--ease-out)}
+}
+/* border beam around brief form */
+.brief-grid{position:relative}
+.brief-grid::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+ background:conic-gradient(from var(--beam,0deg),transparent 0 78%,rgba(200,240,74,.9) 88%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@property --beam{syntax:"<angle>";initial-value:0deg;inherits:false}
+@supports (background:conic-gradient(from 0deg,red,blue)){
+ .brief-grid::before{animation:beam-spin 7s linear infinite}
+ @keyframes beam-spin{to{--beam:360deg}}
+}
+@media (prefers-reduced-motion:reduce){.brief-grid::before{animation:none}.v-brand:hover .bs-ui{transform:none}}
+
+/* ===== referensi2: particle hero / wall of work / chapter morph (original) ===== */
+.hero-particles{position:absolute;right:-30px;top:84px;width:min(540px,58vw);height:min(540px,58vw);
+  z-index:0;pointer-events:none}
+@media (max-width:720px){.hero-particles{right:-90px;top:70px;width:340px;height:340px;opacity:.55}}
+
+/* wall of work: vertical marquee, own projects */
+.wall-sec{padding:90px 0 10px}
+.wall-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.wall-head h2{font-size:clamp(1.9rem,4.4vw,3rem);letter-spacing:-.035em;margin:.15em 0}
+.wall-head .sub{color:var(--muted);max-width:32em;margin:0}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:430px;overflow:hidden;margin-top:34px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.wall-col{display:flex;flex-direction:column;gap:16px;will-change:transform}
+.wall-col.up{animation:wallUp 46s linear infinite}
+.wall-col.down{animation:wallDown 52s linear infinite}
+@keyframes wallUp{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 8px))}}
+@keyframes wallDown{from{transform:translateY(calc(-50% - 8px))}to{transform:translateY(0)}}
+.wall:hover .wall-col,.wall:focus-within .wall-col{animation-play-state:paused}
+.wall-tile{flex:none;border:1px solid var(--line);border-radius:18px;background:var(--surface);
+  overflow:hidden;box-shadow:var(--shadow)}
+.wall-tile img{display:block;width:100%;height:210px;object-fit:cover;object-position:top}
+.wall-tile .wt-body{padding:14px 16px 16px}
+.wall-tile b{display:block;letter-spacing:-.02em}
+.wall-tile span{color:var(--muted);font-size:.9rem}
+.wall-tile .wt-stage{height:150px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:800;letter-spacing:-.03em;font-size:1.5rem;text-align:center;padding:16px}
+.wt-blue{background:var(--blue);color:#fff}.wt-lime{background:var(--lime);color:#111110}
+.wt-red{background:var(--red);color:#fff}.wt-ink{background:var(--ink);color:var(--bg)}
+.wt-sw{display:flex;gap:7px}.wt-sw i{width:34px;height:34px;border-radius:9px;display:block}
+@media (max-width:720px){.wall{height:360px;gap:12px}.wall-tile img{height:160px}.wall-tile .wt-stage{height:120px;font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){
+  .wall{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .wall-col{animation:none}
+  .wall-col .dup{display:none}
+}
+
+/* chapter morph: one persistent object, six chapters */
+.chapter{--acc:var(--blue);display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;margin-top:36px}
+.ch-stage{border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow);
+  padding:22px;transition:border-color .5s ease}
+.ch-obj{border-radius:18px;background:var(--acc);color:#fff;min-height:300px;padding:26px;
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;
+  transition:background .6s ease}
+.ch-obj .ch-url{align-self:flex-start;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:7px 14px;border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+.ch-obj .ch-big{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.ch-obj .ch-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ch-obj .ch-row i{width:38px;height:38px;border-radius:10px;background:#fff;display:block;border:2px solid rgba(255,255,255,.65);
+  transition:transform .45s cubic-bezier(.2,.9,.25,1.4)}
+.ch-obj .ch-row span{border:1px solid rgba(255,255,255,.5);padding:6px 12px;border-radius:999px;font-weight:600;font-size:.88rem}
+.ch-obj.swap .ch-big,.ch-obj.swap .ch-row{animation:chIn .55s cubic-bezier(.2,.8,.25,1)}
+@keyframes chIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.ch-count{font-family:"IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.06em}
+.ch-count b{color:var(--acc);font-size:1.4rem;transition:color .5s ease}
+.chapter h3{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.035em;margin:.35em 0 .3em}
+.chapter .ch-desc{color:var(--muted);max-width:30em;margin:0}
+.ch-feats{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 26px}
+.ch-feats span{border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:999px;
+  font-weight:600;font-size:.88rem}
+.ch-nav{display:flex;align-items:center;gap:12px}
+.ch-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-size:1.1rem;cursor:pointer;font-family:inherit;
+  transition:transform .15s ease,border-color .2s ease}
+.ch-btn:hover{border-color:var(--acc)}
+.ch-btn:active{transform:scale(.92)}
+.ch-dots{display:flex;gap:7px;margin-left:6px}
+.ch-dots button{width:26px;height:6px;border-radius:99px;border:0;background:var(--line);cursor:pointer;padding:0;
+  transition:background .3s ease,width .3s ease}
+.ch-dots button[aria-current="true"]{background:var(--acc);width:40px}
+@media (max-width:860px){.chapter{grid-template-columns:1fr}.ch-obj{min-height:240px}}
+@media (prefers-reduced-motion:reduce){.ch-obj.swap .ch-big,.ch-obj.swap .ch-row{animation:none}.ch-obj,.ch-stage{transition:none}}
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip" href="#work">Skip to selected work</a>
 
 <nav aria-label="Main">
@@ -530,6 +664,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 </nav>
 
 <header class="hero" id="top">
+  <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
   <div class="sticker st-star" aria-hidden="true" data-i="sticker_star">BrandSnap is live</div>
   <div class="sticker st-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="sticker st-blob" aria-hidden="true"><i></i></div>
@@ -550,6 +685,13 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
       <span data-i="hero_meta2">English / Bahasa Indonesia</span>
       <span data-i="hero_meta3">Started Dec 2026 · From a phone, $0 capital</span>
     </div>
+    <div class="work-index" role="navigation" aria-label="Index">
+      <a href="#work"><b>01</b><span data-i="idx_work">Selected work</span></a>
+      <a href="#motion-kit"><b>02</b><span data-i="idx_kit">Brand motion kit</span></a>
+      <a href="#ui-catalog"><b>03</b><span data-i="idx_ui">UI/UX catalog</span></a>
+      <a href="#services"><b>04</b><span data-i="idx_svc">Services</span></a>
+      <a href="#brief"><b>05</b><span data-i="idx_brief">Send a brief</span></a>
+    </div>
   </div>
 </header>
 
@@ -567,7 +709,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 <section class="sec" id="work">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow" data-i="work_eye">Selected work</p>
+      <p class="eyebrow" data-idx="01" data-i="work_eye">Selected work</p>
       <h2 data-i="work_h">Work that&rsquo;s real.</h2>
       <p class="sub" data-i="work_sub">Shipped, running, or honestly still early — each card is labelled with its actual status.</p>
     </div>
@@ -606,7 +748,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
               <a class="chip-link" href="https://gudlah.gumroad.com/l/brandsnap" target="_blank" rel="noopener"><span data-i="w1_link">View on Gumroad — $9</span><span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <p class="meta" data-i="w1_meta">Built for Hackmas · Registered for Arbitrum Buildathon, Feb 2027 · First sale handled manually</p>
+          <p class="meta" data-i="w1_meta">Built for Hackmas · Registered for Arbitrum Buildathon, Feb 2027 · First sale handled manually</p><div class="tags" aria-hidden="true"><span>Brand kit</span><span>Palette</span><span>Type</span></div>
         </div>
       </article>
 
@@ -626,7 +768,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
               <a class="chip-link alt" href="#services" data-i="w2_link">See the service</a>
             </div>
           </div>
-          <p class="meta" data-i="w2_meta">9:16 or 16:9 · Product, recap &amp; hype styles · No client work yet — that&rsquo;s why slots are early</p>
+          <p class="meta" data-i="w2_meta">9:16 or 16:9 · Product, recap &amp; hype styles · No client work yet — that&rsquo;s why slots are early</p><div class="tags" aria-hidden="true"><span>Motion</span><span>9:16</span><span>Kinetic type</span></div>
         </div>
       </article>
 
@@ -646,7 +788,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
               <a class="chip-link" href="https://github.com/Bigst1ckF" target="_blank" rel="noopener"><span data-i="w3_link">GitHub @Bigst1ckF</span><span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <p class="meta" data-i="w3_meta">Responsive on phone, laptop &amp; PC · Scope and price agreed before work starts</p>
+          <p class="meta" data-i="w3_meta">Responsive on phone, laptop &amp; PC · Scope and price agreed before work starts</p><div class="tags" aria-hidden="true"><span>Web design</span><span>UI/UX</span><span>Custom build</span></div>
         </div>
       </article>
 
@@ -666,7 +808,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
               <a class="chip-link" href="#results" data-i="w4_link">See the numbers</a>
             </div>
           </div>
-          <p class="meta" data-i="w4_meta">FB &amp; IG @j3._.yy · Facts checked before posting · QC on every piece</p>
+          <p class="meta" data-i="w4_meta">FB &amp; IG @j3._.yy · Facts checked before posting · QC on every piece</p><div class="tags" aria-hidden="true"><span>Content</span><span>FB / IG</span><span>Daily</span></div>
         </div>
       </article>
     </div>
@@ -674,20 +816,90 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 </section>
 
 
+
+<section class="sec wall-sec" id="wall">
+  <div class="wrap">
+    <div class="wall-head rv">
+      <div>
+        <p class="eyebrow" data-i="wall_eye">Wall of work</p>
+        <h2 data-i="wall_h">Everything so far, drifting by.</h2>
+      </div>
+      <p class="sub" data-i="wall_sub">My own projects and samples only — hover to pause, then open the real thing below.</p>
+    </div>
+    <div class="wall" id="wallOfWork">
+      <div class="wall-col up">
+        <article class="wall-tile"><img src="assets/brandsnap.jpg" width="540" height="360" loading="lazy" alt="BrandSnap product screenshot."><div class="wt-body"><b>BrandSnap</b><span data-i="wall_t1">Brand kit from a domain · live, no revenue yet</span></div></article>
+        <article class="wall-tile"><div class="wt-stage wt-lime" aria-hidden="true">BRAND KITS ·<br>MOTION · UI</div><div class="wt-body"><b data-i="wall_t2t">Motion kit</b><span data-i="wall_t2">Six moving styles, pick one</span></div></article>
+        <article class="wall-tile"><div class="wt-stage wt-ink" aria-hidden="true"><span class="wt-sw"><i style="background:var(--blue)"></i><i style="background:var(--red)"></i><i style="background:var(--lime)"></i></span></div><div class="wt-body"><b data-i="wall_t3t">Palette snap</b><span data-i="wall_t3">Domain in, colours out</span></div></article>
+        <article class="wall-tile dup" aria-hidden="true"><img src="assets/brandsnap.jpg" width="540" height="360" loading="lazy" alt=""><div class="wt-body"><b>BrandSnap</b><span data-i="wall_t1b">Brand kit from a domain · live, no revenue yet</span></div></article>
+        <article class="wall-tile dup" aria-hidden="true"><div class="wt-stage wt-lime">BRAND KITS ·<br>MOTION · UI</div><div class="wt-body"><b data-i="wall_t2tb">Motion kit</b><span data-i="wall_t2b">Six moving styles, pick one</span></div></article>
+        <article class="wall-tile dup" aria-hidden="true"><div class="wt-stage wt-ink"><span class="wt-sw"><i style="background:var(--blue)"></i><i style="background:var(--red)"></i><i style="background:var(--lime)"></i></span></div><div class="wt-body"><b data-i="wall_t3tb">Palette snap</b><span data-i="wall_t3b">Domain in, colours out</span></div></article>
+      </div>
+      <div class="wall-col down">
+        <article class="wall-tile"><img src="assets/motion.jpg" width="540" height="360" loading="lazy" alt="Real frame from the BrandSnap motion promo."><div class="wt-body"><b data-i="wall_t4t">Motion promo</b><span data-i="wall_t4">9:16 kinetic captions, real frame</span></div></article>
+        <article class="wall-tile"><div class="wt-stage wt-blue" aria-hidden="true">Aa</div><div class="wt-body"><b data-i="wall_t5t">UI catalog</b><span data-i="wall_t5">Landing, dashboard, UI kit samples</span></div></article>
+        <article class="wall-tile"><div class="wt-stage wt-red" aria-hidden="true">Benang<br>Merah</div><div class="wt-body"><b data-i="wall_t6t">Daily content</b><span data-i="wall_t6">FB &amp; IG, facts checked, QC every piece</span></div></article>
+        <article class="wall-tile dup" aria-hidden="true"><img src="assets/motion.jpg" width="540" height="360" loading="lazy" alt=""><div class="wt-body"><b data-i="wall_t4tb">Motion promo</b><span data-i="wall_t4b">9:16 kinetic captions, real frame</span></div></article>
+        <article class="wall-tile dup" aria-hidden="true"><div class="wt-stage wt-blue">Aa</div><div class="wt-body"><b data-i="wall_t5tb">UI catalog</b><span data-i="wall_t5b">Landing, dashboard, UI kit samples</span></div></article>
+        <article class="wall-tile dup" aria-hidden="true"><div class="wt-stage wt-red">Benang<br>Merah</div><div class="wt-body"><b data-i="wall_t6tb">Daily content</b><span data-i="wall_t6b">FB &amp; IG, facts checked, QC every piece</span></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="motion-kit">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow" data-i="kit_eye">Brand motion kit</p>
+      <p class="eyebrow" data-idx="02" data-i="kit_eye">Brand motion kit</p>
       <h2 data-i="kit_h">Motion, moving.</h2>
       <p class="sub" data-i="kit_sub">The moving examples from the first version of this page, back in one place — pick a style, then send a brief.</p>
     </div>
+    <div class="kit-filters" role="group" aria-label="Filter motion styles">
+      <button type="button" data-filter="all" aria-pressed="true" data-i="kf_all">All</button>
+      <button type="button" data-filter="type" aria-pressed="false" data-i="kf_type">Type</button>
+      <button type="button" data-filter="reveal" aria-pressed="false" data-i="kf_reveal">Reveal</button>
+      <button type="button" data-filter="data" aria-pressed="false" data-i="kf_data">Data</button>
+      <button type="button" data-filter="logo" aria-pressed="false" data-i="kf_logo">Logo</button>
+      <button type="button" data-filter="caption" aria-pressed="false" data-i="kf_caption">Caption</button>
+    </div>
     <div class="kit-grid">
-      <article class="kit-tile rv"><div class="kit-stage ks-kinetic" aria-hidden="true"><div><b>Market closes</b><b>at 4 PM.</b><b>Your feed doesn&rsquo;t.</b></div></div><h3 data-i="k1_t">Kinetic type</h3><p data-i="k1_d">Bold lines sliding in on beat — hooks, announcements, hype.</p></article>
-      <article class="kit-tile rv"><div class="kit-stage ks-snap" aria-hidden="true"><div class="domain">yourbrand.com</div><div class="sw"><i></i><i></i><i></i><i></i></div></div><h3 data-i="k2_t">Snap reveal</h3><p data-i="k2_d">Domain in, palette pops out — the BrandSnap move.</p></article>
-      <article class="kit-tile rv"><div class="kit-stage ks-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3 data-i="k3_t">Numbers recap</h3><p data-i="k3_d">Bars that grow with your stats — weekly recaps, milestones.</p></article>
-      <article class="kit-tile rv"><div class="kit-stage ks-orbit" aria-hidden="true"><div class="ring"><i></i></div><div class="core">J</div></div><h3 data-i="k4_t">Orbit logo</h3><p data-i="k4_d">A logo with satellites — intros, outros, waiting screens.</p></article>
-      <article class="kit-tile rv"><div class="kit-stage ks-caption" aria-hidden="true"><div class="capline">one fact, <em>checked</em></div><div class="capline">told <em>lightly</em></div></div><h3 data-i="k5_t">Caption pulse</h3><p data-i="k5_d">Karaoke-style captions that keep thumbs off the scroll.</p></article>
-      <article class="kit-tile rv"><div class="kit-stage ks-marquee" aria-hidden="true"><div class="track"><span>BRAND KITS · MOTION · UI ·&nbsp;</span><span>BRAND KITS · MOTION · UI ·&nbsp;</span></div></div><h3 data-i="k6_t">Ticker banner</h3><p data-i="k6_d">A moving strip for launches, drops and pinned posts.</p></article>
+      <article class="kit-tile rv" data-cat="type"><div class="kit-stage ks-kinetic" aria-hidden="true"><div><b>Market closes</b><b>at 4 PM.</b><b>Your feed doesn&rsquo;t.</b></div></div><h3 data-i="k1_t">Kinetic type</h3><p data-i="k1_d">Bold lines sliding in on beat — hooks, announcements, hype.</p></article>
+      <article class="kit-tile rv" data-cat="reveal"><div class="kit-stage ks-snap" aria-hidden="true"><div class="domain">yourbrand.com</div><div class="sw"><i></i><i></i><i></i><i></i></div></div><h3 data-i="k2_t">Snap reveal</h3><p data-i="k2_d">Domain in, palette pops out — the BrandSnap move.</p></article>
+      <article class="kit-tile rv" data-cat="data"><div class="kit-stage ks-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3 data-i="k3_t">Numbers recap</h3><p data-i="k3_d">Bars that grow with your stats — weekly recaps, milestones.</p></article>
+      <article class="kit-tile rv" data-cat="logo"><div class="kit-stage ks-orbit" aria-hidden="true"><div class="ring"><i></i></div><div class="core">J</div></div><h3 data-i="k4_t">Orbit logo</h3><p data-i="k4_d">A logo with satellites — intros, outros, waiting screens.</p></article>
+      <article class="kit-tile rv" data-cat="caption"><div class="kit-stage ks-caption" aria-hidden="true"><div class="capline">one fact, <em>checked</em></div><div class="capline">told <em>lightly</em></div></div><h3 data-i="k5_t">Caption pulse</h3><p data-i="k5_d">Karaoke-style captions that keep thumbs off the scroll.</p></article>
+      <article class="kit-tile rv" data-cat="type"><div class="kit-stage ks-marquee" aria-hidden="true"><div class="track"><span>BRAND KITS · MOTION · UI ·&nbsp;</span><span>BRAND KITS · MOTION · UI ·&nbsp;</span></div></div><h3 data-i="k6_t">Ticker banner</h3><p data-i="k6_d">A moving strip for launches, drops and pinned posts.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="case">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i="case_eye">Case study · BrandSnap</p>
+      <h2 data-i="case_h">One object, six chapters.</h2>
+      <p class="sub" data-i="case_sub">The same kit, re-themed chapter by chapter — this is how a BrandSnap build actually goes.</p>
+    </div>
+    <div class="chapter rv" id="chapterBox">
+      <div class="ch-stage">
+        <div class="ch-obj" id="chObj" aria-hidden="true">
+          <span class="ch-url" id="chUrl">yourbrand.com</span>
+          <div class="ch-big" id="chBig">yourbrand</div>
+          <div class="ch-row" id="chRow"></div>
+        </div>
+      </div>
+      <div>
+        <p class="ch-count"><b id="chNow">01</b> / 06</p>
+        <h3 id="chTitle">Start with a domain</h3>
+        <p class="ch-desc" id="chDesc">You send a domain. That is the whole input — no 40-question brand questionnaire.</p>
+        <div class="ch-feats" id="chFeats"></div>
+        <div class="ch-nav">
+          <button class="ch-btn" type="button" id="chPrev" aria-label="Previous chapter">←</button>
+          <button class="ch-btn" type="button" id="chNext" aria-label="Next chapter">→</button>
+          <div class="ch-dots" id="chDots" role="group" aria-label="Chapters"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -695,7 +907,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 <section class="sec" id="ui-catalog">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow" data-i="ui_eye">Web design &amp; UI/UX catalog</p>
+      <p class="eyebrow" data-idx="03" data-i="ui_eye">Web design &amp; UI/UX catalog</p>
       <h2 data-i="ui_h">UI samples, honestly labelled.</h2>
       <p class="sub" data-i="ui_sub">Original concept samples I built to show the style — not client work, no invented results. Your version starts from a brief.</p>
     </div>
@@ -725,7 +937,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 <section class="sec" id="results">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow" data-i="res_eye">Results</p>
+      <p class="eyebrow" data-idx="04" data-i="res_eye">Results</p>
       <h2 data-i="res_h">Honest numbers.</h2>
       <p class="sub" data-i="res_sub">Small, dated, and checkable. Nothing here is rounded up into a claim it isn&rsquo;t.</p>
     </div>
@@ -754,7 +966,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 <section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow" data-i="svc_eye">Services</p>
+      <p class="eyebrow" data-idx="05" data-i="svc_eye">Services</p>
       <h2 data-i="svc_h">What you can order.</h2>
       <p class="sub" data-i="svc_sub">Early slots, opened small on purpose. No client portfolio yet — you get the process, the examples above, and a straight answer on scope.</p>
     </div>
@@ -802,7 +1014,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 <section class="sec" id="process">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow" data-i="proc_eye">Process</p>
+      <p class="eyebrow" data-idx="06" data-i="proc_eye">Process</p>
       <h2 data-i="proc_h">How it works.</h2>
       <p class="sub" data-i="proc_sub">Four steps, no surprises. The AI does much of the execution; direction and final QC stay with me.</p>
     </div>
@@ -948,7 +1160,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
     hero_h1a:"motion, brand kit",
     hero_h1b:"& custom build.",
     hero_sub:"Saya <b>Jerry Yanto</b>, freelancer remote dari Bandar Lampung, Indonesia. Saya bantu brand kecil dan produk digital tampil siap launching — brand kit BrandSnap, motion promo pendek, dan custom build yang dikerjakan bareng AI agent, dengan arah dan QC dari saya.",
-    hero_cta_work:"Lihat karya pilihan",hero_cta_svc:"Jasa",
+    hero_cta_work:"Lihat karya pilihan",idx_work:"Karya pilihan",idx_kit:"Kit brand motion",idx_ui:"Katalog UI/UX",idx_svc:"Jasa",idx_brief:"Kirim brief",kf_all:"Semua",kf_type:"Teks",kf_reveal:"Reveal",kf_data:"Data",kf_logo:"Logo",kf_caption:"Caption",hero_cta_svc:"Jasa",
     hero_meta1:"Bandar Lampung, Indonesia · Remote",
     hero_meta2:"English / Bahasa Indonesia",
     hero_meta3:"Mulai Des 2026 · Dari HP, modal $0",
@@ -973,7 +1185,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
     w4_desc:"Seri kartun edukasi harian buat Facebook & Instagram — satu fakta yang sudah dicek, disampaikan ringan.",
     w4_status:"Jalan tiap hari",w4_title:"Konten edukasi",w4_link:"Lihat angkanya",
     w4_meta:"FB & IG @j3._.yy · Fakta dicek sebelum tayang · QC tiap konten",
-    kit_eye:"Kit brand motion",kit_h:"Motion yang bergerak.",
+    wall_eye:"Wall of work",wall_h:"Semua sejauh ini, lewat pelan-pelan.",wall_sub:"Proyek dan sampel saya sendiri saja — hover buat pause, lalu buka aslinya di bawah.",wall_t1:"Brand kit dari domain · live, belum ada revenue",wall_t1b:"Brand kit dari domain · live, belum ada revenue",wall_t2t:"Kit motion",wall_t2tb:"Kit motion",wall_t2:"Enam gaya gerak, pilih satu",wall_t2b:"Enam gaya gerak, pilih satu",wall_t3t:"Snap palet",wall_t3tb:"Snap palet",wall_t3:"Domain masuk, warna keluar",wall_t3b:"Domain masuk, warna keluar",wall_t4t:"Motion promo",wall_t4tb:"Motion promo",wall_t4:"Caption kinetik 9:16, frame asli",wall_t4b:"Caption kinetik 9:16, frame asli",wall_t5t:"Katalog UI",wall_t5tb:"Katalog UI",wall_t5:"Sampel landing, dashboard, UI kit",wall_t5b:"Sampel landing, dashboard, UI kit",wall_t6t:"Konten harian",wall_t6tb:"Konten harian",wall_t6:"FB & IG, fakta dicek, QC tiap konten",wall_t6b:"FB & IG, fakta dicek, QC tiap konten",case_eye:"Studi kasus · BrandSnap",case_h:"Satu objek, enam chapter.",case_sub:"Kit yang sama, ganti tema tiap chapter — begini proses build BrandSnap sebenarnya.",kit_eye:"Kit brand motion",kit_h:"Motion yang bergerak.",
     kit_sub:"Contoh gerak dari versi pertama halaman ini, balik di satu tempat — pilih gayanya, lalu kirim brief.",
     k1_t:"Kinetic type",k1_d:"Baris bold geser masuk ikut beat — hook, pengumuman, hype.",
     k2_t:"Snap reveal",k2_d:"Domain masuk, palet warna pop keluar — gerakan khas BrandSnap.",
@@ -1192,6 +1404,140 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
       function(){status.textContent=s.copied;},
       function(){status.textContent=s.copyFail;});
   });
+})();
+</script>
+<script>
+document.querySelectorAll('.kit-filters button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.kit-filters button').forEach(function(b){b.setAttribute('aria-pressed','false')});
+    btn.setAttribute('aria-pressed','true');
+    var f=btn.getAttribute('data-filter');
+    document.querySelectorAll('.kit-tile').forEach(function(t){
+      t.hidden = !(f==='all' || t.getAttribute('data-cat')===f);
+    });
+  });
+});
+</script>
+
+<script>
+/* ===== referensi2: particle hero (original J coalesce/dissolve) ===== */
+(function(){
+  var cv=document.getElementById('heroParticles'); if(!cv) return;
+  var ctx=cv.getContext('2d');
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pts=[],W=0,H=0,raf=0,running=false,t0=performance.now();
+  var COLORS=['#1b3bff','#ff4b33','#c8f04a','#111110'];
+  function build(){
+    var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(220,r.width);H=Math.max(220,r.height);
+    cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    var off=document.createElement('canvas');off.width=140;off.height=140;
+    var o=off.getContext('2d');o.fillStyle='#000';o.textAlign='center';o.textBaseline='middle';
+    o.font='800 118px Inter,system-ui,sans-serif';o.fillText('J',70,74);
+    var img=o.getImageData(0,0,140,140).data,targets=[];
+    for(var y=0;y<140;y+=3)for(var x=0;x<140;x+=3){
+      if(img[(y*140+x)*4+3]>120)targets.push([x/140,y/140]);
+    }
+    pts=targets.map(function(t,i){
+      var a=Math.random()*Math.PI*2,rad=(0.55+Math.random()*0.6)*Math.max(W,H);
+      return {tx:t[0]*W,ty:t[1]*H,
+        sx:W/2+Math.cos(a)*rad,sy:H/2+Math.sin(a)*rad,
+        c:COLORS[i%COLORS.length],s:2.6+Math.random()*2.2,ph:Math.random()*6.28};
+    });
+  }
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function draw(now){
+    var cycle=((now-t0)%7000)/7000,k;
+    if(cycle<0.36)k=ease(cycle/0.36);
+    else if(cycle<0.62)k=1;
+    else if(cycle<0.94)k=1-ease((cycle-0.62)/0.32);
+    else k=0;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){var p=pts[i];
+      var wob=k>=1?Math.sin(now/700+p.ph)*1.6:0;
+      var x=p.sx+(p.tx-p.sx)*k+wob,y=p.sy+(p.ty-p.sy)*k;
+      ctx.globalAlpha=0.25+0.75*k;ctx.fillStyle=p.c;
+      ctx.fillRect(x-p.s/2,y-p.s/2,p.s,p.s);
+    }
+    ctx.globalAlpha=1;
+  }
+  function loop(now){if(!running)return;draw(now);raf=requestAnimationFrame(loop)}
+  function start(){if(running||reduced)return;running=true;raf=requestAnimationFrame(loop)}
+  function stop(){running=false;cancelAnimationFrame(raf)}
+  build();
+  if(reduced){ /* poster: formed J, static */
+    var save=t0;t0=performance.now()-7000*0.5;draw(performance.now());t0=save;
+  }else{
+    start();
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()}).observe(cv);
+    }
+    var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(build,200)});
+  }
+})();
+
+/* ===== referensi2: chapter morph ===== */
+(function(){
+  var box=document.getElementById('chapterBox'); if(!box) return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CH=[
+   {acc:'#1b3bff',url:'yourbrand.com',big:'yourbrand',row:['<span>Snap →</span>'],
+    en:['Start with a domain','You send a domain. That is the whole input — no 40-question brand questionnaire.',['One input','No questionnaire','Same-day start']],
+    id:['Mulai dari domain','Kamu kirim domain. Itu saja inputnya — tanpa kuesioner brand 40 pertanyaan.',['Satu input','Tanpa kuesioner','Mulai hari yang sama']]},
+   {acc:'#ff4b33',url:'yourbrand.com · palette',big:'Palette',row:['<i style="background:#1b3bff"></i>','<i style="background:#ff4b33"></i>','<i style="background:#c8f04a"></i>','<i style="background:#111110"></i>'],
+    en:['Colours snap out','The palette is pulled from your site, then checked for contrast — pretty is not enough if nobody can read it.',['From your site','Contrast-checked','Hex + usage']],
+    id:['Warna snap keluar','Palet ditarik dari web kamu, lalu dicek kontrasnya — cantik saja nggak cukup kalau nggak kebaca.',['Dari web kamu','Dicek kontras','Hex + pemakaian']]},
+   {acc:'#0d7a4f',url:'yourbrand.com · type',big:'Aa',row:['<span>Headings</span>','<span>Body</span>','<span>Captions</span>'],
+    en:['Type that matches','Heading and body pairing with sizes for phone first, because that is where your customers actually are.',['Phone-first sizes','Heading + body','Free fonts only']],
+    id:['Tipografi yang nyambung','Pasangan heading dan body dengan ukuran phone-first, karena di situlah pelangganmu sebenarnya.',['Ukuran phone-first','Heading + body','Font gratis saja']]},
+   {acc:'#7a3bff',url:'yourbrand.com · motion',big:'Motion',row:['<span>Kinetic</span>','<span>Snap</span>','<span>Recap</span>'],
+    en:['It starts moving','The kit gets motion styles — kinetic type, snap reveals, recaps — so the brand works in a feed, not just a PDF.',['6 styles','9:16 + 16:9','Feed-ready']],
+    id:['Mulai bergerak','Kit-nya dapat gaya motion — kinetic type, snap reveal, recap — jadi brand-nya jalan di feed, bukan cuma PDF.',['6 gaya','9:16 + 16:9','Siap feed']]},
+   {acc:'#c2185b',url:'yourbrand.com · social',big:'Social',row:['<span>Logo</span>','<span>Palette</span>','<span>Type</span>','<span>Social</span>'],
+    en:['Ready to post','Social sizes and templates come in the same kit, labelled honestly — sample or shipped, it says which.',['Social sizes','Templates','Honest labels']],
+    id:['Siap posting','Ukuran sosial dan template masuk kit yang sama, dilabeli jujur — sampel atau sudah jalan, ditulis apa adanya.',['Ukuran sosial','Template','Label jujur']]},
+   {acc:'#111110',url:'yourbrand.com · handoff',big:'Yours.',row:['<span>Files</span>','<span>Guide</span>','<span>QC ✓</span>'],
+    en:['Handoff, checked','You get the files and a short guide, quality-checked by me before it leaves. No inflated claims attached.',['Files + guide','QC by Jerry','No fake numbers']],
+    id:['Serah terima, sudah dicek','Kamu dapat file dan panduan singkat, sudah QC dari saya sebelum dikirim. Tanpa klaim yang dilebih-lebihkan.',['File + panduan','QC Jerry','Tanpa angka palsu']]}
+  ];
+  var i=0,timer=0;
+  var obj=document.getElementById('chObj'),now=document.getElementById('chNow'),
+      title=document.getElementById('chTitle'),desc=document.getElementById('chDesc'),
+      feats=document.getElementById('chFeats'),url=document.getElementById('chUrl'),
+      big=document.getElementById('chBig'),row=document.getElementById('chRow'),
+      dots=document.getElementById('chDots');
+  CH.forEach(function(_,n){
+    var b=document.createElement('button');b.type='button';
+    b.setAttribute('aria-label','Chapter '+(n+1));
+    b.addEventListener('click',function(){go(n);restart()});
+    dots.appendChild(b);
+  });
+  function lang(){return document.documentElement.getAttribute('lang')==='id'?'id':'en'}
+  function go(n){
+    i=(n+CH.length)%CH.length;var c=CH[i],t=c[lang()];
+    box.style.setProperty('--acc',c.acc);
+    url.textContent=c.url;big.textContent=c.big;row.innerHTML=c.row.join('');
+    now.textContent=('0'+(i+1)).slice(-2);
+    title.textContent=t[0];desc.textContent=t[1];
+    feats.innerHTML=t[2].map(function(f){return '<span>'+f+'</span>'}).join('');
+    Array.prototype.forEach.call(dots.children,function(d,n){
+      d.setAttribute('aria-current',n===i?'true':'false')});
+    obj.classList.remove('swap');void obj.offsetWidth;obj.classList.add('swap');
+  }
+  function restart(){
+    clearInterval(timer);
+    if(reduced)return;
+    timer=setInterval(function(){go(i+1)},3800);
+  }
+  document.getElementById('chPrev').addEventListener('click',function(){go(i-1);restart()});
+  document.getElementById('chNext').addEventListener('click',function(){go(i+1);restart()});
+  box.addEventListener('mouseenter',function(){clearInterval(timer)});
+  box.addEventListener('mouseleave',restart);
+  box.addEventListener('focusin',function(){clearInterval(timer)});
+  box.addEventListener('focusout',restart);
+  new MutationObserver(function(){go(i)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  go(0);restart();
 })();
 </script>
 </body>

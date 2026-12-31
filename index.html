@@ -4,11 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Jerry Yanto — remote freelancer from Bandar Lampung, Indonesia. BrandSnap brand kits, short motion promos, and custom builds made with an AI agent, directed and quality-checked by Jerry. Honest statuses, no inflated numbers.">
+<meta name="description" content="Jerry Yanto — remote freelancer from Bandar Lampung. BrandSnap brand kits, motion promos & custom builds with an AI agent, directed & QC'd by Jerry.">
 <meta property="og:title" content="Jerry Yanto — Brand kits, motion & custom builds">
 <meta property="og:description" content="Remote freelance: BrandSnap brand kits, motion promos, educational content, and custom builds. Early slots open; every result labelled as-is.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:,">
+<meta property="og:url" content="https://bigst1ckf.github.io/portofolio/">
+<meta property="og:site_name" content="Jerry Yanto">
+<meta property="og:image" content="https://bigst1ckf.github.io/portofolio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jerry Yanto — Brand kits, motion & custom builds">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jerry Yanto — Brand kits, motion & custom builds">
+<meta name="twitter:description" content="Remote freelance: BrandSnap brand kits, motion promos, educational content, and custom builds. Early slots open; every result labelled as-is.">
+<meta name="twitter:image" content="https://bigst1ckf.github.io/portofolio/og.jpg">
+<link rel="canonical" href="https://bigst1ckf.github.io/portofolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Jerry Yanto","url":"https://bigst1ckf.github.io/portofolio/","image":"https://bigst1ckf.github.io/portofolio/og.jpg","jobTitle":"Remote freelancer — brand kits, motion promos & custom builds","description":"BrandSnap brand kits, short motion promos, educational content, and custom builds made with an AI agent, directed and quality-checked by Jerry. Honest statuses, no inflated numbers.","address":{"@type":"PostalAddress","addressLocality":"Bandar Lampung","addressCountry":"ID"},"sameAs":["https://github.com/Bigst1ckF","https://www.linkedin.com/in/jerry-yanto-1892b731a/","https://x.com/gudlah375"]}
+</script>
 <title>Jerry Yanto — Brand kits, motion &amp; custom builds</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +38,12 @@
 </script>
 <style>
 :root{
-  --bg:#f1f1ef; --surface:#ffffff; --ink:#111110; --muted:#5b5b57; --faint:#8a8a85;
+  --bg:#f1f1ef; --surface:#ffffff; --ink:#111110; --muted:#5b5b57; --faint:#666660;
   --line:#e0e0db; --navbg:rgba(255,255,255,.88); --shadow:0 10px 34px rgba(17,17,16,.10);
   --blue:#1b3bff; --lime:#c8f04a; --red:#ff4b33; --hover:#ececea;
 }
 html[data-theme="dark"]{
-  --bg:#101010; --surface:#1a1a19; --ink:#f2f2ef; --muted:#a8a8a2; --faint:#7c7c76;
+  --bg:#101010; --surface:#1a1a19; --ink:#f2f2ef; --muted:#a8a8a2; --faint:#93938c;
   --line:#2a2a28; --navbg:rgba(26,26,25,.88); --shadow:0 10px 34px rgba(0,0,0,.45);
   --hover:#232322;
 }
@@ -39,6 +55,9 @@ body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   transition:background .3s ease,color .3s ease}
 a{color:inherit}
+.skip{position:absolute;left:16px;top:-60px;z-index:99;background:var(--ink);color:var(--bg);
+  padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:14px}
 ::selection{background:var(--lime);color:#111110}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -173,6 +192,9 @@ h1 .solid{display:block;font-weight:800}
 .wcard.on-light::before{background:linear-gradient(to bottom,rgba(255,255,255,.55),transparent)}
 .wcard.on-light::after{background:linear-gradient(to top,rgba(255,255,255,.6),transparent)}
 
+.wcard .visual img.shot{max-width:min(620px,86%);max-height:340px;width:auto;height:auto;
+  border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.35);object-fit:cover}
+.v-motion img.shot{max-height:360px}
 /* card visuals */
 .v-brand{background:linear-gradient(150deg,#16279e,#1b3bff 55%,#4d68ff)}
 .v-brand .domain{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1rem;
@@ -301,7 +323,11 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
   .st-blob{display:none}
   .sec{padding-top:80px}
   .manifesto{padding-top:80px}
-  .wcard{padding:26px 24px;min-height:520px;border-radius:24px}
+  .wcard{padding:26px 24px;min-height:0;border-radius:24px;position:relative;top:auto;gap:20px}
+  .wcard .top{order:1}.wcard .visual{order:2;position:relative;inset:auto;padding:6px 0}
+  .wcard .bottom{order:3}
+  .wcard .visual img.shot{max-width:100%;max-height:300px}
+  .v-motion{align-items:center!important;padding-left:0!important}
   .wcard .meta{text-align:left}
   .rrow{grid-template-columns:1fr;gap:8px;padding:28px 2px}
   .srow{grid-template-columns:1fr;gap:6px;padding:32px 2px}
@@ -320,6 +346,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to selected work</a>
 
 <nav aria-label="Main">
   <div class="pill">
@@ -361,6 +388,8 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
   </div>
 </header>
 
+<main>
+
 <div class="manifesto">
   <div class="wrap">
     <div class="col">
@@ -380,10 +409,8 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 
     <div class="stack">
       <article class="wcard">
-        <div class="visual v-brand" aria-hidden="true">
-          <div class="domain">yourdomain.com</div>
-          <div class="sw"><i></i><i></i><i></i><i></i></div>
-          <div class="tag" data-i="w1_tag">A brand kit, in one snap.</div>
+        <div class="visual v-brand">
+          <img class="shot" src="assets/brandsnap.jpg" width="960" height="676" loading="lazy" alt="BrandSnap live product screenshot — Any brand. One snap. Brand kit generated from a domain or logo.">
         </div>
         <div class="top">
           <p class="desc" data-i="w1_desc">A brand kit pulled from your domain: palette, typography and ready-to-use assets.</p>
@@ -401,12 +428,8 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
       </article>
 
       <article class="wcard">
-        <div class="visual v-motion" aria-hidden="true">
-          <div>
-            <b data-i="w2_line1">Markets close</b>
-            <b data-i="w2_line2">at 4 pm.</b>
-            <b data-i="w2_line3">Your feed doesn&rsquo;t.</b>
-          </div>
+        <div class="visual v-motion">
+          <img class="shot" src="assets/motion.jpg" width="540" height="960" loading="lazy" alt="Real frame from the 9:16 BrandSnap motion promo — product screen with kinetic captions.">
         </div>
         <div class="top">
           <p class="desc" data-i="w2_desc">Short promo styles — kinetic type, snap reveals, recaps — made for feeds, not presentations.</p>
@@ -616,7 +639,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
     <div class="brief-card rv">
       <p class="eyebrow" style="color:inherit;opacity:.6" data-i="brief_eye">Send a brief</p>
       <h2 data-i="brief_h">Need something built?</h2>
-      <p class="sub" data-i="brief_sub">Fill this in, copy the brief, and send it to me on LinkedIn or X (@gudlah375). I&rsquo;ll reply with an honest scope, price and timeline — or an honest no.</p>
+      <p class="sub" data-i="brief_sub">Fill this in and email it to me in one click — or copy it and send it on LinkedIn or X (@gudlah375). I&rsquo;ll reply with an honest scope, price and timeline — or an honest no.</p>
       <form class="brief-grid" id="briefForm">
         <div class="field">
           <label for="fName" data-i="f_name">Your name</label>
@@ -646,22 +669,25 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
         </div>
       </form>
       <div class="brief-actions">
-        <button class="btn invert" type="button" id="copyBrief"><span data-i="brief_copy">Copy my brief</span><span aria-hidden="true">↗</span></button>
+        <button class="btn invert" type="button" id="emailBrief"><span data-i="brief_email">Email my brief</span><span aria-hidden="true">↗</span></button>
+        <button class="btn line-invert" type="button" id="copyBrief"><span data-i="brief_copy">Copy my brief</span></button>
         <a class="btn line-invert" href="https://www.linkedin.com/in/jerry-yanto-1892b731a/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn line-invert" href="https://github.com/Bigst1ckF" target="_blank" rel="noopener">GitHub</a>
       </div>
       <p class="brief-status" id="briefStatus" aria-live="polite"></p>
-      <p class="brief-note" data-i="brief_note">The copy button only puts text on your clipboard — nothing is sent or stored by this page. Paste it wherever you message me.</p>
+      <p class="brief-note" data-i="brief_note">The email button opens your own mail app with the brief filled in — this page sends and stores nothing itself.</p>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
     <div>
       <div class="fname">Jerry Yanto</div>
       <div data-i="foot_tag">Bandar Lampung, Indonesia · Remote freelance · Brand kits, motion &amp; custom builds</div>
-      <div class="mono" data-i="foot_updated">Built with an AI agent · Updated 30 Dec 2026</div>
+      <div class="mono" data-i="foot_updated">Built with an AI agent · Updated 31 Dec 2026</div>
       <div class="mono">© 2026 Jerry Yanto</div>
     </div>
     <div class="flinks">
@@ -767,7 +793,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
     q6:"Bahasa dan timezone-nya?",
     a6:"English atau Bahasa Indonesia, terserah kamu — halaman ini bisa toggle keduanya. Saya di <b>Bandar Lampung, Indonesia (WIB, UTC+7)</b> dan kerja full remote.",
     brief_eye:"Kirim brief",brief_h:"Butuh dibikinin sesuatu?",
-    brief_sub:"Isi ini, copy brief-nya, lalu kirim ke saya lewat LinkedIn atau X (@gudlah375). Saya balas dengan scope, harga, dan timeline yang jujur — atau jawaban nggak yang jujur juga.",
+    brief_sub:"Isi ini lalu email ke saya sekali klik — atau copy dan kirim lewat LinkedIn atau X (@gudlah375). Saya balas dengan scope, harga, dan timeline yang jujur — atau jawaban nggak yang jujur juga.",
     f_name:"Nama kamu",f_name_ph:"mis. Alex dari Acme",
     f_type:"Kamu butuh apa?",
     opt_motion:"Motion promo",opt_brand:"Brand kit (BrandSnap)",opt_build:"Custom build",
@@ -776,9 +802,9 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
     f_links:"Link / referensi",f_links_ph:"Web kamu, produkmu, atau contoh yang kamu suka",
     f_msg:"Ceritakan proyeknya",f_msg_ph:"Ini apa, buat siapa, dan hasilnya harus bisa apa?",
     brief_copy:"Copy brief saya",
-    brief_note:"Tombol copy hanya menaruh teks di clipboard kamu — halaman ini nggak mengirim atau menyimpan apa pun. Paste di mana pun kamu menghubungi saya.",
+    brief_note:"Tombol email membuka aplikasi email kamu dengan brief yang sudah terisi — halaman ini sendiri nggak mengirim atau menyimpan apa pun.",brief_email:"Email brief saya",
     foot_tag:"Bandar Lampung, Indonesia · Freelance remote · Brand kit, motion & custom build",
-    foot_updated:"Dibangun bareng AI agent · Diperbarui 30 Des 2026"
+    foot_updated:"Dibangun bareng AI agent · Diperbarui 31 Des 2026"
   };
   var EN={};
   document.querySelectorAll('[data-i]').forEach(function(el){EN[el.getAttribute('data-i')]=el.innerHTML;});
@@ -880,6 +906,26 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 
   /* ---------- brief builder ---------- */
   var status=document.getElementById('briefStatus');
+  function briefLines(){
+    var s=STR[lang];
+    var name=document.getElementById('fName').value.trim();
+    var type=document.getElementById('fType').value;
+    var deadline=document.getElementById('fDeadline').value.trim();
+    var links=document.getElementById('fLinks').value.trim();
+    var msg=document.getElementById('fMsg').value.trim();
+    if(!msg){status.textContent=s.needMsg;document.getElementById('fMsg').focus();return null;}
+    return [s.briefHead,'',
+      s.bName+': '+(name||'—'),
+      s.bType+': '+s.types[type],
+      s.bDeadline+': '+(deadline||'—'),
+      s.bLinks+': '+(links||'—'),'',
+      s.bMsg+':',msg];
+  }
+  document.getElementById('emailBrief').addEventListener('click',function(){
+    var lines=briefLines(); if(!lines)return;
+    var subject=encodeURIComponent('Brief for Jerry — '+document.getElementById('fType').selectedOptions[0].textContent.trim());
+    window.location.href='mailto:gudlah375@gmail.com?subject='+subject+'&body='+encodeURIComponent(lines.join('\n'));
+  });
   document.getElementById('copyBrief').addEventListener('click',function(){
     var s=STR[lang];
     var name=document.getElementById('fName').value.trim();

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bigst1ckf.github.io/portofolio/sitemap.xml

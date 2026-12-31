@@ -252,6 +252,73 @@ h1 .solid{display:block;font-weight:800}
   border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:7px}
 .v-content .cap{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:#fff}
 
+
+/* ---------- motion kit examples (v1 spirit, controlled) ---------- */
+.kit-grid,.ui-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1024px;margin:0 auto}
+.kit-tile,.ui-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px;overflow:hidden}
+.kit-stage{height:168px;border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.kit-tile h3,.ui-card h3{font-size:1.12rem;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.kit-tile p,.ui-card p{color:var(--muted);font-size:.94rem;margin:0}
+.sample-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);margin-bottom:12px}
+.ks-kinetic{background:#0b0b0c;color:#fff;text-align:left;justify-content:flex-start;padding-left:22px}
+.ks-kinetic b{display:block;font-size:1.9rem;line-height:1.02;letter-spacing:-.04em;animation:slidein 3.6s ease-in-out infinite}
+.ks-kinetic b:nth-child(2){color:var(--lime);animation-delay:.25s}
+.ks-snap{background:linear-gradient(150deg,#16279e,#1b3bff 60%,#4d68ff);flex-direction:column;gap:14px}
+.ks-snap .domain{font-family:"IBM Plex Mono",monospace;font-weight:600;background:#fff;color:#111110;border-radius:999px;padding:9px 18px;animation:floaty 3.8s ease-in-out infinite}
+.ks-snap .sw{display:flex;gap:8px}.ks-snap .sw i{width:38px;height:38px;border-radius:10px;display:block;animation:pop 2.8s ease-in-out infinite}
+.ks-snap .sw i:nth-child(1){background:#fff}.ks-snap .sw i:nth-child(2){background:var(--red);animation-delay:.18s}
+.ks-snap .sw i:nth-child(3){background:var(--lime);animation-delay:.36s}.ks-snap .sw i:nth-child(4){background:#111110;animation-delay:.54s}
+.ks-bars{background:#101828;align-items:flex-end;gap:10px;padding:26px}
+.ks-bars i{display:block;width:34px;border-radius:8px 8px 0 0;background:var(--lime);animation:barUp 2.6s ease-in-out infinite;transform-origin:bottom}
+.ks-bars i:nth-child(1){height:52px}.ks-bars i:nth-child(2){height:92px;background:#fff;animation-delay:.2s}
+.ks-bars i:nth-child(3){height:72px;background:var(--red);animation-delay:.4s}.ks-bars i:nth-child(4){height:118px;animation-delay:.6s}
+@keyframes barUp{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+.ks-orbit{background:radial-gradient(circle at 50% 45%,#24306e,#0b0b0c 72%)}
+.ks-orbit .core{width:58px;height:58px;border-radius:18px;background:var(--lime);color:#111110;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2}
+.ks-orbit .ring{position:absolute;width:128px;height:128px;border:1.5px dashed rgba(255,255,255,.55);border-radius:50%;animation:spinSlow 9s linear infinite}
+.ks-orbit .ring i{position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--red)}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.ks-caption{background:linear-gradient(155deg,#2b1b4d,#7a1e4f);flex-direction:column;gap:12px}
+.ks-caption .capline{background:rgba(0,0,0,.55);color:#fff;font-weight:800;border-radius:10px;padding:8px 14px;animation:capPulse 2.4s ease-in-out infinite}
+.ks-caption .capline em{color:var(--lime);font-style:normal}
+@keyframes capPulse{0%,100%{transform:scale(.97);opacity:.82}50%{transform:scale(1.03);opacity:1}}
+.ks-marquee{background:var(--lime);color:#111110;justify-content:flex-start}
+.ks-marquee .track{display:flex;width:max-content;animation:ticker 14s linear infinite}
+.ks-marquee span{flex:none;font-size:2rem;font-weight:800;letter-spacing:-.04em;white-space:nowrap;padding-right:.4em}
+/* ---------- UI/UX concept samples ---------- */
+.ui-stage{height:210px;border-radius:18px;border:1px solid var(--line);overflow:hidden;margin-bottom:16px;position:relative;background:var(--bg)}
+.ui-browser{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ui-browser i{width:9px;height:9px;border-radius:50%;background:var(--faint);display:block}
+.ui-landing{padding:16px 20px}
+.ui-landing .kicker{font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+html[data-theme="dark"] .ui-landing .kicker{color:#9db1ff}
+.ui-landing .h{font-size:1.45rem;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:8px 0}
+.ui-landing .line{height:9px;border-radius:99px;background:var(--line);margin:8px 0}
+.ui-landing .cta{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:.82rem;border-radius:999px;padding:9px 16px;margin-top:10px;animation:floaty 4s ease-in-out infinite}
+.ui-dash{display:grid;grid-template-columns:64px 1fr;height:calc(100% - 30px)}
+.ui-dash .side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:9px;background:var(--surface)}
+.ui-dash .side i{height:10px;border-radius:99px;background:var(--line);display:block}
+.ui-dash .side i:first-child{background:var(--blue);height:16px}
+.ui-dash .main{padding:16px}
+.ui-dash .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ui-dash .stat{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface)}
+.ui-dash .stat b{font-size:1.15rem;letter-spacing:-.03em}.ui-dash .stat span{display:block;color:var(--muted);font-size:.72rem}
+.ui-dash .chart{display:flex;align-items:flex-end;gap:7px;height:74px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface)}
+.ui-dash .chart i{flex:1;border-radius:6px 6px 0 0;background:var(--blue);animation:barUp 3s ease-in-out infinite;transform-origin:bottom}
+.ui-kit{padding:20px;display:flex;flex-direction:column;gap:13px}
+.ui-kit .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.ui-kit .btnx{font-weight:700;font-size:.84rem;border-radius:999px;padding:10px 17px;background:var(--ink);color:var(--bg)}
+.ui-kit .btnx.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ui-kit .toggle{width:52px;height:30px;border-radius:999px;background:var(--blue);position:relative;flex:none}
+.ui-kit .toggle i{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;animation:toggleSlide 3.2s ease-in-out infinite}
+@keyframes toggleSlide{0%,100%{transform:translateX(0)}50%{transform:translateX(-22px)}}
+.ui-kit .fieldx{border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--muted);font-size:.88rem;background:var(--surface)}
+.ui-kit .chips{display:flex;gap:7px;flex-wrap:wrap}.ui-kit .chips span{font-size:.76rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted)}
+.ui-card .actions{margin-top:16px}
+.ui-card .chip-link{background:var(--ink);color:var(--bg)}
+@media (max-width:960px){.kit-grid,.ui-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.kit-grid,.ui-grid{grid-template-columns:1fr}.kit-stage{height:150px}.ui-stage{height:196px}}
+
 /* ---------- results ---------- */
 .results{max-width:1024px;margin:0 auto;border-top:1px solid var(--line)}
 .rrow{display:grid;grid-template-columns:1fr 1.2fr;gap:18px 40px;align-items:baseline;
@@ -366,11 +433,80 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
   .steps{grid-template-columns:1fr}
   .brief-grid{grid-template-columns:1fr}
 }
+
+/* ---------- BrandSnap UI sample + smooth scroll (Jerry 2026-12-31) ----------
+   Principles adapted, no foreign tool installed: Emil-style purposeful
+   motion (custom ease-out, transform/opacity only, press feedback),
+   Taste-style controlled overlap, native scroll never hijacked,
+   subtle rate-differential parallax, reveal once. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+.js .rv{transform:translateY(18px)}
+.js .rv.in{transition:opacity .65s var(--ease-out),transform .65s var(--ease-out)}
+.kit-grid .kit-tile:nth-child(2),.ui-grid .ui-card:nth-child(2){transition-delay:.07s}
+.kit-grid .kit-tile:nth-child(3),.ui-grid .ui-card:nth-child(3){transition-delay:.14s}
+.kit-grid .kit-tile:nth-child(5){transition-delay:.07s}
+.kit-grid .kit-tile:nth-child(6){transition-delay:.14s}
+.kit-tile,.ui-card{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+  .kit-tile:hover,.ui-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+}
+.bs-ui{position:relative;z-index:1;width:min(640px,88%);background:#fff;color:#111110;
+  border-radius:20px;overflow:hidden;text-align:left;
+  box-shadow:0 30px 60px rgba(0,0,40,.35);
+  animation:shotFloat 7s var(--ease-in-out) infinite alternate;will-change:transform}
+.bs-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #e6e6e2;background:#fafafa}
+.bs-bar i{width:9px;height:9px;border-radius:50%;background:#d8d8d2;display:block;flex:none}
+.bs-url{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;background:#f0f0ec;
+  border-radius:999px;padding:6px 14px;margin-left:8px;white-space:nowrap;overflow:hidden}
+.bs-snap{margin-left:auto;flex:none;background:#111110;color:#fff;font-weight:700;font-size:.8rem;
+  border-radius:999px;padding:7px 14px;animation:capPulse 2.8s var(--ease-in-out) infinite}
+.bs-body{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:24px 26px 20px}
+.bs-logo{width:56px;height:56px;border-radius:16px;background:var(--blue);color:#fff;
+  font-size:1.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  animation:pop 3.4s var(--ease-in-out) infinite}
+.bs-logo span{color:var(--lime)}
+.bs-word{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;margin:12px 0 2px}
+.bs-type{font-size:1.25rem;font-weight:700;color:#44443f}
+.bs-type small{font-size:.78rem;font-weight:600;color:#77776f}
+.bs-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.bs-btn{background:#111110;color:#fff;font-weight:700;font-size:.8rem;border-radius:999px;padding:9px 16px}
+.bs-btn.ghost{background:transparent;color:#111110;border:1.5px solid #d8d8d2}
+.bs-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bs-sw i{height:52px;border-radius:12px;background:var(--c);display:block;animation:pop 2.8s var(--ease-in-out) infinite}
+.bs-sw i:nth-child(2){animation-delay:.18s}.bs-sw i:nth-child(3){animation-delay:.36s}
+.bs-sw i:nth-child(4){animation-delay:.54s}
+.bs-lines{margin-top:16px;display:grid;gap:8px}
+.bs-lines i{height:9px;border-radius:99px;background:#e4e4df;display:block}
+.bs-chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.bs-chiprow span{font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;
+  border:1px solid #e0e0db;border-radius:999px;padding:4px 10px;color:#5b5b57}
+.bs-ticker{overflow:clip;background:var(--lime);color:#111110;padding:7px 0}
+.bs-ticker .track{display:flex;width:max-content;animation:ticker 16s linear infinite;will-change:transform}
+.bs-ticker span{flex:none;font-weight:800;letter-spacing:-.03em;font-size:.92rem;white-space:nowrap}
+/* Scroll-driven depth where supported: content is never hidden waiting
+   for script; unsupported browsers simply show it. Native scroll kept. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .work-ticker .track{animation:ticker 38s linear infinite,scrollDrift linear both;animation-timeline:auto,view()}
+    .kit-stage,.ui-stage{animation:stageParallax linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    .bs-ui{animation:shotFloat 7s var(--ease-in-out) infinite alternate,cardParallax linear both;animation-timeline:auto,view();animation-range:auto,entry 0% exit 100%}
+  }
+}
+@keyframes scrollDrift{from{translate:0 10px}to{translate:0 -14px}}
+@keyframes stageParallax{from{translate:0 8px}to{translate:0 -8px}}
+@keyframes cardParallax{from{translate:0 14px}to{translate:0 -14px}}
+@media (max-width:720px){
+  .bs-ui{width:100%}
+  .bs-body{grid-template-columns:1fr;gap:16px;padding:20px}
+  .bs-sw i{height:42px}
+  .bs-url{font-size:.72rem}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .js .rv{opacity:1;transform:none}
   .wcard{position:relative;top:auto!important}
+  .bs-ui,.kit-stage,.ui-stage,.work-ticker .track{translate:none!important}
 }
 </style>
 </head>
@@ -440,8 +576,24 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
 
     <div class="stack">
       <article class="wcard">
-        <div class="visual v-brand">
-          <img class="shot" src="assets/brandsnap.jpg" width="960" height="676" loading="lazy" alt="BrandSnap live product screenshot — Any brand. One snap. Brand kit generated from a domain or logo.">
+        <div class="visual v-brand" aria-hidden="true">
+          <div class="bs-ui">
+            <div class="bs-bar"><i></i><i></i><i></i><span class="bs-url">yourbrand.com</span><span class="bs-snap">Snap →</span></div>
+            <div class="bs-body">
+              <div class="bs-left">
+                <div class="bs-logo">B<span>.</span></div>
+                <div class="bs-word">yourbrand</div>
+                <div class="bs-type">Aa <small>Inter · Bold</small></div>
+                <div class="bs-btns"><span class="bs-btn">Primary</span><span class="bs-btn ghost">Ghost</span></div>
+              </div>
+              <div class="bs-right">
+                <div class="bs-sw"><i style="--c:#1b3bff"></i><i style="--c:#ff4b33"></i><i style="--c:#c8f04a"></i><i style="--c:#111110"></i></div>
+                <div class="bs-lines"><i style="width:86%"></i><i style="width:62%"></i><i style="width:74%"></i></div>
+                <div class="bs-chiprow"><span>Logo</span><span>Palette</span><span>Type</span><span>Social</span></div>
+              </div>
+            </div>
+            <div class="bs-ticker"><div class="track"><span>BRAND KIT · PALETTE · TYPE · LOGO ·&nbsp;</span><span>BRAND KIT · PALETTE · TYPE · LOGO ·&nbsp;</span></div></div>
+          </div>
         </div>
         <div class="top">
           <p class="desc" data-i="w1_desc">A brand kit pulled from your domain: palette, typography and ready-to-use assets.</p>
@@ -516,6 +668,55 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
           </div>
           <p class="meta" data-i="w4_meta">FB &amp; IG @j3._.yy · Facts checked before posting · QC on every piece</p>
         </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="motion-kit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i="kit_eye">Brand motion kit</p>
+      <h2 data-i="kit_h">Motion, moving.</h2>
+      <p class="sub" data-i="kit_sub">The moving examples from the first version of this page, back in one place — pick a style, then send a brief.</p>
+    </div>
+    <div class="kit-grid">
+      <article class="kit-tile rv"><div class="kit-stage ks-kinetic" aria-hidden="true"><div><b>Market closes</b><b>at 4 PM.</b><b>Your feed doesn&rsquo;t.</b></div></div><h3 data-i="k1_t">Kinetic type</h3><p data-i="k1_d">Bold lines sliding in on beat — hooks, announcements, hype.</p></article>
+      <article class="kit-tile rv"><div class="kit-stage ks-snap" aria-hidden="true"><div class="domain">yourbrand.com</div><div class="sw"><i></i><i></i><i></i><i></i></div></div><h3 data-i="k2_t">Snap reveal</h3><p data-i="k2_d">Domain in, palette pops out — the BrandSnap move.</p></article>
+      <article class="kit-tile rv"><div class="kit-stage ks-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3 data-i="k3_t">Numbers recap</h3><p data-i="k3_d">Bars that grow with your stats — weekly recaps, milestones.</p></article>
+      <article class="kit-tile rv"><div class="kit-stage ks-orbit" aria-hidden="true"><div class="ring"><i></i></div><div class="core">J</div></div><h3 data-i="k4_t">Orbit logo</h3><p data-i="k4_d">A logo with satellites — intros, outros, waiting screens.</p></article>
+      <article class="kit-tile rv"><div class="kit-stage ks-caption" aria-hidden="true"><div class="capline">one fact, <em>checked</em></div><div class="capline">told <em>lightly</em></div></div><h3 data-i="k5_t">Caption pulse</h3><p data-i="k5_d">Karaoke-style captions that keep thumbs off the scroll.</p></article>
+      <article class="kit-tile rv"><div class="kit-stage ks-marquee" aria-hidden="true"><div class="track"><span>BRAND KITS · MOTION · UI ·&nbsp;</span><span>BRAND KITS · MOTION · UI ·&nbsp;</span></div></div><h3 data-i="k6_t">Ticker banner</h3><p data-i="k6_d">A moving strip for launches, drops and pinned posts.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ui-catalog">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i="ui_eye">Web design &amp; UI/UX catalog</p>
+      <h2 data-i="ui_h">UI samples, honestly labelled.</h2>
+      <p class="sub" data-i="ui_sub">Original concept samples I built to show the style — not client work, no invented results. Your version starts from a brief.</p>
+    </div>
+    <div class="ui-grid">
+      <article class="ui-card rv">
+        <div class="ui-stage" aria-hidden="true"><div class="ui-browser"><i></i><i></i><i></i></div><div class="ui-landing"><div class="kicker">Concept · Landing</div><div class="h">Launch page that reads in 5 seconds.</div><div class="line" style="width:82%"></div><div class="line" style="width:58%"></div><span class="cta">Start free →</span></div></div>
+        <span class="sample-tag" data-i="ui_sample">Concept sample</span>
+        <h3 data-i="u1_t">Landing page UI</h3><p data-i="u1_d">Hero, proof, one clear CTA. Phone-first, fast, no template bloat.</p>
+        <div class="actions"><a class="chip-link" href="#brief"><span data-i="ui_cta">Order this style</span><span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ui-card rv">
+        <div class="ui-stage" aria-hidden="true"><div class="ui-browser"><i></i><i></i><i></i></div><div class="ui-dash"><div class="side"><i></i><i></i><i></i><i></i></div><div class="main"><div class="stats"><div class="stat"><b>1,248</b><span>users</span></div><div class="stat"><b>+12%</b><span>this week</span></div></div><div class="chart"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i></div></div></div></div>
+        <span class="sample-tag" data-i="ui_sample2">Concept sample</span>
+        <h3 data-i="u2_t">Dashboard UI</h3><p data-i="u2_d">Stats, charts and tables a non-technical owner can actually read.</p>
+        <div class="actions"><a class="chip-link" href="#brief"><span data-i="ui_cta2">Order this style</span><span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ui-card rv">
+        <div class="ui-stage" aria-hidden="true"><div class="ui-browser"><i></i><i></i><i></i></div><div class="ui-kit"><div class="row"><span class="btnx">Primary</span><span class="btnx ghost">Ghost</span><span class="toggle"><i></i></span></div><div class="fieldx">your@email.com</div><div class="chips"><span>Buttons</span><span>Forms</span><span>Motion</span><span>Dark mode</span></div></div></div>
+        <span class="sample-tag" data-i="ui_sample3">Concept sample</span>
+        <h3 data-i="u3_t">UI kit &amp; animation</h3><p data-i="u3_d">Buttons, forms, toggles and micro-motion in one consistent system.</p>
+        <div class="actions"><a class="chip-link" href="#brief"><span data-i="ui_cta3">Order this style</span><span aria-hidden="true">→</span></a></div>
       </article>
     </div>
   </div>
@@ -682,6 +883,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
             <option value="motion" data-i="opt_motion">Motion promo</option>
             <option value="brand" data-i="opt_brand">Brand kit (BrandSnap)</option>
             <option value="build" data-i="opt_build">Custom build</option>
+            <option value="uiux" data-i="opt_uiux">Web design / UI-UX</option>
             <option value="content" data-i="opt_content">Educational content</option>
             <option value="other" data-i="opt_other">Something else</option>
           </select>
@@ -771,6 +973,21 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
     w4_desc:"Seri kartun edukasi harian buat Facebook & Instagram — satu fakta yang sudah dicek, disampaikan ringan.",
     w4_status:"Jalan tiap hari",w4_title:"Konten edukasi",w4_link:"Lihat angkanya",
     w4_meta:"FB & IG @j3._.yy · Fakta dicek sebelum tayang · QC tiap konten",
+    kit_eye:"Kit brand motion",kit_h:"Motion yang bergerak.",
+    kit_sub:"Contoh gerak dari versi pertama halaman ini, balik di satu tempat — pilih gayanya, lalu kirim brief.",
+    k1_t:"Kinetic type",k1_d:"Baris bold geser masuk ikut beat — hook, pengumuman, hype.",
+    k2_t:"Snap reveal",k2_d:"Domain masuk, palet warna pop keluar — gerakan khas BrandSnap.",
+    k3_t:"Recap angka",k3_d:"Bar yang tumbuh bareng statistikmu — recap mingguan, milestone.",
+    k4_t:"Orbit logo",k4_d:"Logo dengan satelit — intro, outro, layar tunggu.",
+    k5_t:"Caption pulse",k5_d:"Caption gaya karaoke yang bikin jempol berhenti scroll.",
+    k6_t:"Ticker banner",k6_d:"Strip bergerak buat launching, drop, dan pinned post.",
+    ui_eye:"Katalog web design & UI/UX",ui_h:"Sampel UI, dilabeli jujur.",
+    ui_sub:"Sampel konsep original yang saya buat untuk menunjukkan gayanya — bukan kerjaan klien, tanpa hasil karangan. Versi kamu mulai dari brief.",
+    ui_sample:"Sampel konsep",ui_sample2:"Sampel konsep",ui_sample3:"Sampel konsep",
+    u1_t:"UI landing page",u1_d:"Hero, bukti, satu CTA yang jelas. Phone-first, cepat, tanpa bloat template.",
+    u2_t:"UI dashboard",u2_d:"Statistik, chart, dan tabel yang benar-benar bisa dibaca pemilik non-teknis.",
+    u3_t:"UI kit & animasi",u3_d:"Tombol, form, toggle, dan micro-motion dalam satu sistem yang konsisten.",
+    ui_cta:"Pesan gaya ini",ui_cta2:"Pesan gaya ini",ui_cta3:"Pesan gaya ini",
     res_eye:"Hasil",res_h:"Angka yang jujur.",
     res_sub:"Kecil, bertanggal, dan bisa dicek. Nggak ada yang dibulatkan jadi klaim yang bukan haknya.",
     r1_num:"3.238",
@@ -828,7 +1045,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
     f_name:"Nama kamu",f_name_ph:"mis. Alex dari Acme",
     f_type:"Kamu butuh apa?",
     opt_motion:"Motion promo",opt_brand:"Brand kit (BrandSnap)",opt_build:"Custom build",
-    opt_content:"Konten edukasi",opt_other:"Yang lain",
+    opt_content:"Konten edukasi",opt_other:"Yang lain",opt_uiux:"Web design / UI-UX",
     f_deadline:"Deadline",f_deadline_ph:"mis. akhir Januari, atau fleksibel",
     f_links:"Link / referensi",f_links_ph:"Web kamu, produkmu, atau contoh yang kamu suka",
     f_msg:"Ceritakan proyeknya",f_msg_ph:"Ini apa, buat siapa, dan hasilnya harus bisa apa?",
@@ -849,7 +1066,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
         prompt:"Create a 6-second product promo, 16:9: a pill with a domain name appears on a bright background, then four brand colour swatches pop in one by one below it with a light elastic ease, ending with a bold tagline fading up. Flat, clean style, extra-bold sans type, no cheesy gradients.",
         briefHead:"Hi Jerry — here's my brief:",
         bName:"Name",bType:"I need",bDeadline:"Deadline",bLinks:"Links / references",bMsg:"About the project",
-        types:{motion:"Motion promo",brand:"Brand kit (BrandSnap)",build:"Custom build",content:"Educational content",other:"Something else"}},
+        types:{motion:"Motion promo",brand:"Brand kit (BrandSnap)",build:"Custom build",uiux:"Web design / UI-UX",content:"Educational content",other:"Something else"}},
     id:{copied:"Brief tersalin — paste ke LinkedIn atau X (@gudlah375), lalu kirim.",
         needMsg:"Tambahkan satu-dua kalimat soal proyeknya dulu, baru copy.",
         copyFail:"Gagal menyalin — copy manual dari field-nya, atau langsung chat saya aja.",
@@ -857,7 +1074,7 @@ footer .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-top:6
         prompt:"Buatkan video promo produk 6 detik, format 16:9: pill berisi alamat domain muncul di latar terang, lalu 4 swatch warna brand pop-in berurutan di bawahnya dengan easing elastis ringan, diakhiri tagline bold yang fade-up. Gaya flat dan bersih, tipografi sans extra-bold, tanpa gradien norak.",
         briefHead:"Halo Jerry — ini brief saya:",
         bName:"Nama",bType:"Saya butuh",bDeadline:"Deadline",bLinks:"Link / referensi",bMsg:"Soal proyeknya",
-        types:{motion:"Motion promo",brand:"Brand kit (BrandSnap)",build:"Custom build",content:"Konten edukasi",other:"Yang lain"}}
+        types:{motion:"Motion promo",brand:"Brand kit (BrandSnap)",build:"Custom build",uiux:"Web design / UI-UX",content:"Konten edukasi",other:"Yang lain"}}
   };
 
   function setLang(next){
